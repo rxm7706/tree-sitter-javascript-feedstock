@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
 schema_version: 1
 
 context:
@@ -8,11 +9,11 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/t/tree_sitter_javascript/tree_sitter_javascript-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/t/tree_sitter_javascript/tree_sitter_javascript-${{ version }}.tar.gz
   sha256: 329b5414874f0588a98f1c291f1b28138286617aa907746ffe55adfdcf963f38
 
 build:
-  number: 3
+  number: 2
   # abi3 packages build once at python_min and ship one artifact per platform.
   skip: is_abi3 and not is_python_min
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
